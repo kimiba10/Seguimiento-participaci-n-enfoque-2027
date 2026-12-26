@@ -1,17 +1,218 @@
 {
-  "version": 1,
+  "version": 2,
   "year": 2027,
-  "demo": true,
-  "tasks": [
-    {"id":"DEMO-001","line":"Participación ciudadana","macro":"Planeación del PIPC","title":"Actualizar el plan institucional de participación","owner":"Equipo de participación","priority":"Alta","status":"En ejecución","start":"2027-01-12","due":"2027-02-12","progress":65,"product":"Plan de participación actualizado","reference":"PIPC 2027","evidence":"","notes":"Ejemplo de avance de formulación."},
-    {"id":"DEMO-002","line":"Colaboración e innovación","macro":"Diálogos ciudadanos","title":"Preparar la ruta metodológica de diálogo territorial","owner":"Equipo de participación","priority":"Alta","status":"En revisión","start":"2027-02-01","due":"2027-03-05","progress":85,"product":"Ruta metodológica y herramientas","reference":"Hito de gestión","evidence":"","notes":""},
-    {"id":"DEMO-003","line":"Colaboración e innovación","macro":"Diálogos ciudadanos","title":"Realizar el primer diálogo ciudadano","owner":"Equipo de participación","priority":"Media","status":"Pendiente","start":"2027-03-10","due":"2027-04-16","progress":0,"product":"Informe y registro de compromisos","reference":"","evidence":"","notes":""},
-    {"id":"DEMO-004","line":"Enfoque diferencial","macro":"Concertación poblacional","title":"Consolidar la matriz de seguimiento a compromisos","owner":"Equipo diferencial","priority":"Alta","status":"En ejecución","start":"2027-01-15","due":"2027-02-26","progress":40,"product":"Matriz de compromisos actualizada","reference":"","evidence":"","notes":""},
-    {"id":"DEMO-005","line":"Enfoque diferencial","macro":"Sensibilización","title":"Implementar la primera jornada de formación","owner":"Equipo diferencial","priority":"Media","status":"Pendiente","start":"2027-03-01","due":"2027-03-31","progress":0,"product":"Memoria de jornada y evaluación","reference":"","evidence":"","notes":""},
-    {"id":"DEMO-006","line":"Rendición de cuentas","macro":"Rendición de cuentas local","title":"Identificar territorios, actores y temáticas","owner":"Liderazgo","priority":"Alta","status":"Finalizada","start":"2027-01-08","due":"2027-02-05","progress":100,"product":"Matriz de priorización territorial","reference":"Hito de gestión","evidence":"","notes":"Registro ilustrativo, no corresponde a una actividad ejecutada."},
-    {"id":"DEMO-007","line":"Rendición de cuentas","macro":"Rendición de cuentas local","title":"Desarrollar el primer espacio local de rendición de cuentas","owner":"Equipo de participación","priority":"Alta","status":"Pendiente","start":"2027-04-01","due":"2027-05-28","progress":0,"product":"Informe de resultados y compromisos","reference":"","evidence":"","notes":""},
-    {"id":"DEMO-008","line":"Seguimiento institucional","macro":"Monitoreo de la gestión","title":"Consolidar el seguimiento de actividades y productos","owner":"Liderazgo","priority":"Media","status":"En ejecución","start":"2027-01-15","due":"2027-03-31","progress":50,"product":"Reporte trimestral de gestión","reference":"Seguimiento interno","evidence":"","notes":""},
-    {"id":"DEMO-009","line":"Enfoque diferencial","macro":"Mentorías académicas","title":"Revisar herramientas de acompañamiento a mentorías","owner":"Equipo diferencial","priority":"Media","status":"Finalizada","start":"2027-01-10","due":"2027-02-10","progress":100,"product":"Herramienta metodológica revisada","reference":"","evidence":"","notes":"Registro ilustrativo."},
-    {"id":"DEMO-010","line":"Seguimiento institucional","macro":"Medición de gestión","title":"Preparar instrumento de percepción ciudadana","owner":"Liderazgo","priority":"Baja","status":"Pendiente","start":"2027-09-01","due":"2027-11-30","progress":0,"product":"Instrumento de medición","reference":"","evidence":"","notes":""}
-  ]
+  "lines": [
+    {
+      "id": "l01",
+      "name": "Participación ciudadana",
+      "color": "#16697A",
+      "archived": false
+    },
+    {
+      "id": "l02",
+      "name": "Grupos étnicos",
+      "color": "#489FB5",
+      "archived": false
+    },
+    {
+      "id": "l03",
+      "name": "Rutas diferenciales",
+      "color": "#82C0CC",
+      "archived": false
+    },
+    {
+      "id": "l04",
+      "name": "Planes de acción",
+      "color": "#C58122",
+      "archived": false
+    },
+    {
+      "id": "l05",
+      "name": "Socializaciones",
+      "color": "#6F9E9A",
+      "archived": false
+    },
+    {
+      "id": "l06",
+      "name": "Reportes",
+      "color": "#6B83A7",
+      "archived": false
+    },
+    {
+      "id": "l07",
+      "name": "Reuniones institucionales",
+      "color": "#A68FBC",
+      "archived": false
+    },
+    {
+      "id": "l08",
+      "name": "Plan Institucional de Capacitación",
+      "color": "#779EAA",
+      "archived": false
+    },
+    {
+      "id": "l09",
+      "name": "Sensibilizaciones y capacitaciones equipos",
+      "color": "#B48570",
+      "archived": false
+    },
+    {
+      "id": "l10",
+      "name": "Revisión documental",
+      "color": "#7C928B",
+      "archived": false
+    },
+    {
+      "id": "l11",
+      "name": "Tareas coyunturales",
+      "color": "#B39F84",
+      "archived": false
+    }
+  ],
+  "macros": [
+    {
+      "id": "l01m01",
+      "lineId": "l01",
+      "name": "Diálogos ciudadanos",
+      "archived": false
+    },
+    {
+      "id": "l01m02",
+      "lineId": "l01",
+      "name": "Rendición de cuentas",
+      "archived": false
+    },
+    {
+      "id": "l02m01",
+      "lineId": "l02",
+      "name": "Afrocolombianos",
+      "archived": false
+    },
+    {
+      "id": "l02m02",
+      "lineId": "l02",
+      "name": "Raizales",
+      "archived": false
+    },
+    {
+      "id": "l02m03",
+      "lineId": "l02",
+      "name": "Palenqueros",
+      "archived": false
+    },
+    {
+      "id": "l02m04",
+      "lineId": "l02",
+      "name": "Pueblos indígenas",
+      "archived": false
+    },
+    {
+      "id": "l02m05",
+      "lineId": "l02",
+      "name": "Gitanos o Rrom",
+      "archived": false
+    },
+    {
+      "id": "l03m01",
+      "lineId": "l03",
+      "name": "Personas con discapacidad",
+      "archived": false
+    },
+    {
+      "id": "l03m02",
+      "lineId": "l03",
+      "name": "Víctimas del conflicto armado",
+      "archived": false
+    },
+    {
+      "id": "l04m01",
+      "lineId": "l04",
+      "name": "Mesa SOFIA",
+      "archived": false
+    },
+    {
+      "id": "l04m02",
+      "lineId": "l04",
+      "name": "TRI",
+      "archived": false
+    },
+    {
+      "id": "l04m03",
+      "lineId": "l04",
+      "name": "ALI",
+      "archived": false
+    },
+    {
+      "id": "l04m04",
+      "lineId": "l04",
+      "name": "Sello en igualdad",
+      "archived": false
+    },
+    {
+      "id": "l08m01",
+      "lineId": "l08",
+      "name": "Enfoque diferencial",
+      "archived": false
+    },
+    {
+      "id": "l09m01",
+      "lineId": "l09",
+      "name": "Estrategia interna",
+      "archived": false
+    },
+    {
+      "id": "l11m01",
+      "lineId": "l11",
+      "name": "Control interno de gestión",
+      "archived": false
+    },
+    {
+      "id": "l11m02",
+      "lineId": "l11",
+      "name": "Políticas públicas",
+      "archived": false
+    },
+    {
+      "id": "l11m03",
+      "lineId": "l11",
+      "name": "Respuestas jurídicas",
+      "archived": false
+    },
+    {
+      "id": "l11m04",
+      "lineId": "l11",
+      "name": "Reportes internos",
+      "archived": false
+    },
+    {
+      "id": "l11m05",
+      "lineId": "l11",
+      "name": "Reportes externos",
+      "archived": false
+    }
+  ],
+  "team": [
+    {
+      "id": "p01",
+      "name": "Liderazgo del equipo",
+      "role": "Líder del equipo",
+      "color": "#16697A",
+      "archived": false
+    },
+    {
+      "id": "p02",
+      "name": "Participación y rendición de cuentas",
+      "role": "Profesional participación y rendición de cuentas",
+      "color": "#489FB5",
+      "archived": false
+    },
+    {
+      "id": "p03",
+      "name": "Enfoque diferencial",
+      "role": "Profesional enfoque diferencial",
+      "color": "#C58122",
+      "archived": false
+    }
+  ],
+  "tasks": []
 }
