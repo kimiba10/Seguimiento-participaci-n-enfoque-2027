@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gestión 2027 | Participación y enfoque diferencial</title>
+<link rel="stylesheet" href="styles.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<div class="shell">
+<aside class="sidebar">
+  <div class="brand"><div class="brand-mark" aria-hidden="true">G<span>↗</span></div><div><strong>Gestión 2027</strong><small>Gerencia de Estrategia</small></div></div>
+  <div class="nav-label">ESPACIO DE TRABAJO</div>
+  <nav id="nav" aria-label="Navegación principal">
+    <button data-view="panel" class="active"><span aria-hidden="true">▦</span> Panel general</button>
+    <button data-view="actividades"><span aria-hidden="true">☷</span> Actividades</button>
+    <button data-view="cronograma"><span aria-hidden="true">▤</span> Cronograma</button>
+    <button data-view="equipo"><span aria-hidden="true">♧</span> Equipo</button>
+    <button data-view="indicadores"><span aria-hidden="true">▥</span> Indicadores</button>
+    <button data-view="datos"><span aria-hidden="true">⚙</span> Datos y respaldo</button>
+  </nav>
+  <div class="side-bottom"><div class="side-status"><span class="status-dot"></span> Versión de demostración</div><small>Los cambios se guardan en este navegador.</small></div>
+</aside>
+<main>
+ <header class="topbar"><div class="breadcrumb">Participación ciudadana <span>/</span> Enfoque diferencial</div><button class="btn primary" id="newTask">＋ Nueva actividad</button></header>
+ <section class="workspace">
+  <div id="page"></div>
+  <footer>Gestión 2027 · Prototipo de seguimiento · Datos de ejemplo</footer>
+ </section>
+</main>
+</div>
+<dialog id="editor" aria-labelledby="modalTitle">
+ <form id="taskForm">
+  <div class="modal-head"><div><p class="eyebrow">GESTIÓN DE ACTIVIDADES</p><h2 id="modalTitle">Nueva actividad</h2></div><button class="icon-button" type="button" id="closeModal" aria-label="Cerrar">×</button></div>
+  <input name="id" type="hidden">
+  <div class="form-grid">
+   <label class="full">Actividad / microtarea<input name="title" required maxlength="180" placeholder="Ej. Realizar un diálogo ciudadano"></label>
+   <label>Línea de trabajo<input name="line" list="lineOptions" required maxlength="100" placeholder="Seleccionar o escribir"></label>
+   <label>Macrotarea<input name="macro" required maxlength="120" placeholder="Ej. Diálogos ciudadanos"></label>
+   <label>Responsable<input name="owner" list="ownerOptions" required maxlength="80" placeholder="Seleccionar o escribir"></label>
+   <label>Prioridad<select name="priority"><option>Media</option><option>Alta</option><option>Baja</option></select></label>
+   <label>Fecha de inicio<input name="start" type="date" required></label>
+   <label>Fecha de entrega<input name="due" type="date" required></label>
+   <label>Estado<select name="status"><option>Pendiente</option><option>En ejecución</option><option>En revisión</option><option>Finalizada</option></select></label>
+   <label>Avance (%)<input name="progress" type="number" min="0" max="100" step="1" required></label>
+   <label class="full">Producto verificable / entregable<input name="product" maxlength="250" placeholder="Ej. Informe de resultados"></label>
+   <label class="full">Referencia contractual o institucional<input name="reference" maxlength="180" placeholder="Ej. PIPC / PAI / obligación contractual"></label>
+   <label class="full">Enlace a evidencia (opcional)<input name="evidence" type="url" maxlength="1000" placeholder="https://..."></label>
+   <label class="full">Observaciones<textarea name="notes" rows="3" maxlength="2000" placeholder="Avances, decisiones o alertas"></textarea></label>
+  </div>
+  <datalist id="lineOptions"></datalist><datalist id="ownerOptions"></datalist>
+  <p class="form-error" id="formError" role="alert"></p>
+  <div class="modal-actions"><button type="button" class="btn danger" id="deleteTask" hidden>Eliminar</button><div class="spacer"></div><button type="button" class="btn secondary" id="cancelModal">Cancelar</button><button class="btn primary" type="submit">Guardar actividad</button></div>
+ </form>
+</dialog>
+<input id="importFile" type="file" accept=".json,application/json" hidden>
+<div id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
