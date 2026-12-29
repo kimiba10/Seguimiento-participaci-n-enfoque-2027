@@ -3,12 +3,48 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Seguimiento y gestión | Participación y enfoque diferencial</title>
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://tsomomutquorvwzgrpgp.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="description" content="Seguimiento de actividades, equipo y cronograma de gestión 2027.">
-<link rel="stylesheet" href="styles.css">
-<script src="app.js" defer></script>
+<link rel="stylesheet" href="styles.css?v=2027-cloud1">
+<script src="cloud.js?v=2027-cloud1" defer></script>
+<script src="app.js?v=2027-cloud1" defer></script>
 </head>
 <body>
-<div class="layout">
+<section id="cloud-gate" class="cloud-gate" aria-label="Acceso al tablero">
+ <div class="cloud-cover"><img src="logo.webp" alt="Tu voz, nuestra hoja de ruta"><p>Gerencia de Estrategia · Vigencia 2027</p></div>
+ <div class="cloud-card">
+  <a class="brand" href="#panel"><span class="brand-icon" aria-hidden="true">↗</span><span><b>Seguimiento y gestión</b><small>Participación y enfoque diferencial</small></span></a>
+  <div id="cloud-login">
+   <h1>Inicia sesión</h1><p class="sub">Accede a tus actividades desde cualquier dispositivo autorizado.</p>
+   <form id="cloud-login-form" class="cloud-form">
+    <label>Correo electrónico<input type="email" id="cloud-email" autocomplete="username" required></label>
+    <label>Contraseña<input type="password" id="cloud-password" autocomplete="current-password" required></label>
+    <button type="submit" class="btn primary">Ingresar al tablero</button>
+   </form>
+   <p id="cloud-login-message" class="cloud-message" role="status"></p>
+   <p class="cloud-footnote">En equipos compartidos, cierra sesión al terminar. Si no tienes acceso, contacta a la persona administradora del tablero.</p>
+  </div>
+  <div id="cloud-setup" hidden>
+   <h1>Configura tu tablero</h1><p class="sub">Es la primera conexión a la nube. Elige cómo empezar; esto solo se realiza una vez.</p>
+   <div id="cloud-local" class="cloud-option" hidden><h2>Migrar desde este navegador</h2><p id="cloud-local-count"></p><button type="button" class="btn primary" id="cloud-use-local">Migrar mis actividades</button></div>
+   <div id="cloud-legacy" class="cloud-option" hidden><h2>Versión anterior</h2><p>Se detectaron registros de una versión antigua.</p><button id="cloud-use-legacy" class="btn secondary">Migrar versión anterior</button></div>
+   <div class="cloud-option"><h2>Cargar respaldo</h2><p>Selecciona el archivo JSON que descargaste de Datos y respaldos.</p><button id="cloud-upload" class="btn secondary">↑ Cargar respaldo JSON</button><input id="cloud-backup" type="file" accept=".json,application/json" hidden></div>
+   <div class="cloud-option"><h2>Empezar sin actividades</h2><p>Usa la estructura original, solo si no tienes datos que migrar.</p><button id="cloud-start-empty" class="btn secondary">Iniciar tablero vacío</button></div>
+   <p class="cloud-message" id="cloud-setup-message" role="status"></p><button data-cloud-logout class="btn secondary">Cerrar sesión</button>
+  </div>
+  <div id="cloud-problem" hidden>
+   <h1>Revisa la sincronización</h1><p id="cloud-problem-message" class="cloud-message" role="alert"></p><p id="cloud-problem-detail"></p>
+   <div class="cloud-form">
+    <button id="cloud-draft" class="btn primary">↓ Descargar respaldo del cambio</button>
+    <button id="cloud-retry" class="btn secondary">Reintentar guardado</button>
+    <button id="cloud-reload" class="btn secondary">Consultar versión en la nube</button>
+    <button data-cloud-logout class="btn secondary">Cerrar sesión</button>
+   </div>
+  </div>
+ </div>
+</section>
+<div class="layout" id="dashboard-layout" hidden>
  <aside class="sidebar">
    <a class="brand" href="#panel"><span class="brand-icon" aria-hidden="true">↗</span><span><b>Seguimiento y gestión</b><small>Participación y enfoque diferencial</small></span></a>
    <nav aria-label="Módulos" id="nav">
@@ -21,10 +57,10 @@
      <button data-view="configuracion"><span aria-hidden="true">⚙</span>Configuración</button>
      <button data-view="datos"><span aria-hidden="true">⇅</span>Datos y respaldos</button>
    </nav>
-   <div class="sidebar-bottom"><div class="local"><i></i> Almacenamiento local</div><small>Los cambios se guardan en este navegador. No hay sincronización compartida.</small></div>
+   <div class="sidebar-bottom"><div class="local"><i></i><span id="cloud-sidebar-label">Almacenamiento en la nube</span></div><small id="cloud-sidebar-detail">Conectado a Supabase</small></div>
  </aside>
  <main>
-   <header class="topbar"><div><span class="toplabel">Gerencia de Estrategia</span><span class="topsep"> / </span><span>ATENEA · 2027</span></div><button class="btn primary" data-action="new-task">＋ Nueva actividad</button></header>
+   <header class="topbar"><div><span class="toplabel">Gerencia de Estrategia</span><span class="topsep"> / </span><span>ATENEA · 2027</span></div><div class="cloud-topbar"><span class="cloud-status" id="cloud-status" role="status">Sincronizando…</span><span id="cloud-account" class="cloud-account"></span><button type="button" id="cloud-refresh" class="btn secondary" title="Consultar datos actuales">↻ Actualizar</button><button type="button" data-cloud-logout class="btn secondary">Cerrar sesión</button><button class="btn primary" data-action="new-task">＋ Nueva actividad</button></div></header>
    <section class="workspace" id="page" aria-live="polite"></section>
    <footer>Seguimiento y gestión · Vigencia 2027</footer>
  </main>
